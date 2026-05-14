@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wiggle — AI Cursor Extension</title>
+  <meta name="description" content="Wiggle your cursor to activate AI mode. Select text, ask Gemini, summarize, translate, and more — instantly from any webpage.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="demo.css">
+</head>
+<body>
+  <!-- Custom cursor layer -->
+  <div id="custom-cursor" class="custom-cursor">
+    <div class="cursor-dot"></div>
+    <div class="cursor-ring"></div>
+    <div class="cursor-glow"></div>
+  </div>
+  <div id="cursor-trail"></div>
+
+  <!-- Noise texture overlay -->
+  <div class="noise-overlay"></div>
+
+  <!-- Navigation -->
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">
+        <img src="../cursors/arrow.png" alt="Wiggle" class="nav-logo-img" />
+        <span>Wiggle</span>
+      </a>
+      <div class="nav-links">
+        <a href="#features" class="nav-link">Features</a>
+        <a href="#demo" class="nav-link">Try It</a>
+        <a href="#how-it-works" class="nav-link">How It Works</a>
+        <a href="#install" class="nav-link nav-link-cta">Install Extension</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero" id="hero">
+    <div class="hero-bg-grid"></div>
+    <div class="hero-gradient-orb hero-orb-1"></div>
+    <div class="hero-gradient-orb hero-orb-2"></div>
+    <div class="hero-gradient-orb hero-orb-3"></div>
+    
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="hero-badge-dot"></span>
+        <span>Powered by Gemini AI</span>
+      </div>
+      
+      <h1 class="hero-title">
+        <span class="hero-title-line">Wiggle your cursor.</span>
+        <span class="hero-title-line hero-title-gradient">Unlock AI.</span>
+      </h1>
+      
+      <p class="hero-description">
+        Move your cursor left-right rapidly to activate AI mode. Select any text on any webpage 
+        to instantly summarize, explain, translate, or ask Gemini anything.
+      </p>
+      
+      <div class="hero-actions">
+        <a href="#demo" class="btn btn-primary">
+          <span>Try the Demo</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </a>
+        <a href="#install" class="btn btn-secondary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          <span>Install Extension</span>
+        </a>
+      </div>
+
+      <!-- Wiggle visual hint -->
+      <div class="hero-wiggle-hint" id="wiggle-hint">
+        <div class="wiggle-hint-cursor">
+          <img src="../cursors/arrow.png" alt="cursor" class="wiggle-hint-img" />
+        </div>
+        <span class="wiggle-hint-text">← Try wiggling your cursor here! →</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features" id="features">
+    <div class="section-header">
+      <span class="section-label">Features</span>
+      <h2 class="section-title">Everything at your <span class="gradient-text">fingertips</span></h2>
+      <p class="section-subtitle">One gesture. Infinite possibilities.</p>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-card feature-card-large" id="feature-ask">
+        <div class="feature-icon feature-icon-purple">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+        </div>
+        <h3 class="feature-title">Ask Gemini</h3>
+        <p class="feature-description">Select any text and instantly ask Google's Gemini AI about it. Get answers, context, and insights without leaving the page.</p>
+        <div class="feature-preview">
+          <div class="feature-mock-panel">
+            <div class="mock-header">
+              <div class="mock-dots"><span></span><span></span><span></span></div>
+              <span class="mock-title">Wiggle AI</span>
+            </div>
+            <div class="mock-body">
+              <div class="mock-selected">"Quantum entanglement is a phenomenon..."</div>
+              <div class="mock-actions">
+                <span class="mock-btn mock-btn-active">Ask Gemini</span>
+                <span class="mock-btn">Explain</span>
+                <span class="mock-btn">Define</span>
+              </div>
+              <div class="mock-response">
+                <div class="mock-response-line" style="width: 90%"></div>
+                <div class="mock-response-line" style="width: 75%"></div>
+                <div class="mock-response-line" style="width: 82%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="feature-card" id="feature-summarize">
+        <div class="feature-icon feature-icon-blue">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <line x1="21" y1="10" x2="7" y2="10"/><line x1="21" y1="6" x2="3" y2="6"/><line x1="21" y1="14" x2="3" y2="14"/><line x1="21" y1="18" x2="7" y2="18"/>
+          </svg>
+        </div>
+        <h3 class="feature-title">Summarize</h3>
+        <p class="feature-description">Get instant, concise summaries of long paragraphs, articles, or research papers.</p>
+      </div>
+
+      <div class="feature-card" id="feature-explain">
+        <div class="feature-icon feature-icon-emerald">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/>
+          </svg>
+        </div>
+        <h3 class="feature-title">Explain</h3>
+        <p class="feature-description">Complex jargon? Technical terms? Get ELI5 explanations instantly.</p>
+      </div>
+
+      <div class="feature-card" id="feature-translate">
+        <div class="feature-icon feature-icon-amber">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M5 8l6 6"/><path d="M4 14l6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="M22 22l-5-10-5 10"/><path d="M14 18h6"/>
+          </svg>
+        </div>
+        <h3 class="feature-title">Translate</h3>
+        <p class="feature-description">Instantly translate selected text between languages, powered by Gemini.</p>
+      </div>
+
+      <div class="feature-card" id="feature-define">
+        <div class="feature-icon feature-icon-rose">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/>
+          </svg>
+        </div>
+        <h3 class="feature-title">Define</h3>
+        <p class="feature-description">Look up definitions, etymology, and usage examples for any word or phrase.</p>
+      </div>
+
+      <div class="feature-card" id="feature-custom">
+        <div class="feature-icon feature-icon-cyan">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+          </svg>
+        </div>
+        <h3 class="feature-title">Custom Query</h3>
+        <p class="feature-description">Type any question about selected text — the AI understands context.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Demo Section -->
+  <section class="demo-section" id="demo">
+    <div class="section-header">
+      <span class="section-label">Interactive Demo</span>
+      <h2 class="section-title">Try it <span class="gradient-text">right now</span></h2>
+      <p class="section-subtitle">Wiggle your cursor (move it rapidly left-right) anywhere on this page to activate AI mode, then select text below.</p>
+    </div>
+
+    <div class="demo-container">
+      <div class="demo-status-bar">
+        <div class="demo-mode-indicator" id="demo-mode-indicator">
+          <div class="demo-mode-dot" id="demo-mode-dot"></div>
+          <span id="demo-mode-text">Normal Mode</span>
+        </div>
+        <span class="demo-hint" id="demo-hint-text">Wiggle cursor to activate →</span>
+      </div>
+
+      <div class="demo-content" id="demo-content">
+        <div class="demo-article">
+          <h3 class="demo-article-title">The Rise of Artificial Intelligence</h3>
+          <p class="demo-article-meta">A brief exploration of how AI is reshaping our world</p>
+          
+          <p class="demo-text" data-selectable="true">
+            Artificial intelligence has rapidly evolved from a niche academic pursuit into one of the most transformative 
+            technologies of the 21st century. From natural language processing that powers virtual assistants to computer 
+            vision systems that can diagnose diseases from medical images, AI is fundamentally changing how we interact 
+            with technology.
+          </p>
+          
+          <p class="demo-text" data-selectable="true">
+            Large language models like Gemini represent a paradigm shift in how machines understand and generate human 
+            language. These models are trained on vast corpora of text data and can perform tasks ranging from creative 
+            writing to complex reasoning, code generation, and even multimodal understanding of images and video.
+          </p>
+          
+          <p class="demo-text" data-selectable="true">
+            The concept of neural networks, inspired by the biological structure of the human brain, has been the 
+            cornerstone of modern AI breakthroughs. Deep learning architectures, particularly transformers, have 
+            enabled unprecedented performance on tasks like machine translation, sentiment analysis, and question answering.
+          </p>
+
+          <blockquote class="demo-quote" data-selectable="true">
+            "The development of full artificial intelligence could spell the end of the human race… It would take off 
+            on its own, and re-design itself at an ever-increasing rate." — Stephen Hawking
+          </blockquote>
+          
+          <p class="demo-text" data-selectable="true">
+            Quantum computing represents another frontier that could dramatically accelerate AI capabilities. 
+            By leveraging quantum mechanical phenomena like superposition and entanglement, quantum computers could 
+            solve optimization problems that are intractable for classical machines, potentially leading to breakthroughs 
+            in drug discovery, climate modeling, and cryptography.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works Section -->
+  <section class="how-it-works" id="how-it-works">
+    <div class="section-header">
+      <span class="section-label">How It Works</span>
+      <h2 class="section-title">Simple as <span class="gradient-text">1-2-3</span></h2>
+    </div>
+
+    <div class="steps-container">
+      <div class="step" id="step-1">
+        <div class="step-number">01</div>
+        <div class="step-content">
+          <div class="step-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M5 12h14M5 12l-3 0M19 12l3 0M5 12l3-3M5 12l3 3M19 12l-3-3M19 12l-3 3"/>
+            </svg>
+          </div>
+          <h3 class="step-title">Wiggle</h3>
+          <p class="step-description">Move your cursor rapidly left and right. The extension detects the gesture pattern and activates AI mode.</p>
+        </div>
+        <div class="step-visual">
+          <div class="step-cursor-demo">
+            <div class="step-cursor-track">
+              <div class="step-cursor-dot"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-connector">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.3">
+          <polyline points="6 9 12 15 18 9"/>
+        </svg>
+      </div>
+
+      <div class="step" id="step-2">
+        <div class="step-number">02</div>
+        <div class="step-content">
+          <div class="step-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M17 3a2.828 2.828 0 114 4L7.5 20.5 2 22l1.5-5.5L17 3z"/>
+            </svg>
+          </div>
+          <h3 class="step-title">Select</h3>
+          <p class="step-description">Highlight any text on the page. A floating AI panel appears with smart actions tailored to your selection.</p>
+        </div>
+        <div class="step-visual">
+          <div class="step-select-demo">
+            <span class="step-select-text">quantum entanglement</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-connector">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.3">
+          <polyline points="6 9 12 15 18 9"/>
+        </svg>
+      </div>
+
+      <div class="step" id="step-3">
+        <div class="step-number">03</div>
+        <div class="step-content">
+          <div class="step-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/>
+            </svg>
+          </div>
+          <h3 class="step-title">Ask AI</h3>
+          <p class="step-description">Choose an action — Ask, Summarize, Explain, Translate, or Define. Gemini responds instantly.</p>
+        </div>
+        <div class="step-visual">
+          <div class="step-ai-demo">
+            <div class="step-ai-response">
+              <div class="step-ai-line" style="width: 85%;"></div>
+              <div class="step-ai-line" style="width: 72%;"></div>
+              <div class="step-ai-line" style="width: 90%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Install Section -->
+  <section class="install-section" id="install">
+    <div class="install-card">
+      <div class="install-glow"></div>
+      <div class="install-content">
+        <h2 class="install-title">Ready to <span class="gradient-text">Wiggle</span>?</h2>
+        <p class="install-description">Install the Chrome extension and transform how you interact with the web.</p>
+        
+        <div class="install-steps">
+          <div class="install-step">
+            <span class="install-step-num">1</span>
+            <span>Download or clone this repo</span>
+          </div>
+          <div class="install-step">
+            <span class="install-step-num">2</span>
+            <span>Open <code>chrome://extensions</code></span>
+          </div>
+          <div class="install-step">
+            <span class="install-step-num">3</span>
+            <span>Enable "Developer mode" → Load unpacked</span>
+          </div>
+          <div class="install-step">
+            <span class="install-step-num">4</span>
+            <span>Select the <code>extension</code> folder</span>
+          </div>
+          <div class="install-step">
+            <span class="install-step-num">5</span>
+            <span>Set your Gemini API key in the popup</span>
+          </div>
+        </div>
+
+        <a href="https://aistudio.google.com/apikey" target="_blank" class="btn btn-primary install-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/>
+          </svg>
+          <span>Get Gemini API Key</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <img src="../cursors/arrow.png" alt="Wiggle" class="nav-logo-img" style="width:16px;height:16px" />
+        <span>Wiggle</span>
+      </div>
+      <p class="footer-text">Built with ♥ — Powered by Google Gemini</p>
+    </div>
+  </footer>
+
+  <!-- AI Panel (for demo) -->
+  <div class="demo-ai-panel" id="demo-ai-panel" style="display:none;">
+    <div class="demo-panel-header">
+      <div class="demo-panel-logo">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/>
+        </svg>
+        <span>Wiggle AI</span>
+      </div>
+      <button class="demo-panel-close" id="demo-panel-close">✕</button>
+    </div>
+    <div class="demo-panel-selection">
+      <span class="demo-panel-label">Selected:</span>
+      <span class="demo-panel-text" id="demo-panel-selected-text"></span>
+    </div>
+    <div class="demo-panel-actions">
+      <button class="demo-action-btn demo-action-primary" data-action="ask">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+        </svg>
+        Ask Gemini
+      </button>
+      <button class="demo-action-btn" data-action="summarize">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="21" y1="10" x2="7" y2="10"/><line x1="21" y1="6" x2="3" y2="6"/><line x1="21" y1="14" x2="3" y2="14"/><line x1="21" y1="18" x2="7" y2="18"/>
+        </svg>
+        Summarize
+      </button>
+      <button class="demo-action-btn" data-action="explain">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/>
+        </svg>
+        Explain
+      </button>
+      <button class="demo-action-btn" data-action="translate">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M5 8l6 6"/><path d="M4 14l6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="M22 22l-5-10-5 10"/><path d="M14 18h6"/>
+        </svg>
+        Translate
+      </button>
+      <button class="demo-action-btn" data-action="define">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/>
+        </svg>
+        Define
+      </button>
+    </div>
+    <div class="demo-panel-input-row">
+      <input type="text" class="demo-panel-input" placeholder="Ask anything about this text..." id="demo-custom-input" />
+      <button class="demo-panel-send" id="demo-custom-send">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+        </svg>
+      </button>
+    </div>
+    <div class="demo-panel-response" id="demo-panel-response" style="display:none;">
+      <div class="demo-response-content" id="demo-response-content"></div>
+    </div>
+  </div>
+
+  <script src="demo.js"></script>
+</body>
+</html>

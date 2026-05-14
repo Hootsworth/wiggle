@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wiggle Settings</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  
+  <div class="panel">
+    
+    <!-- Header -->
+    <header class="header">
+      <div class="logo" style="display: flex; align-items: center; gap: 8px;">
+        <img src="../icons/logo.png" style="width: 24px; height: 24px; filter: drop-shadow(0 0 8px rgba(168, 85, 247, 0.4));" alt="Wiggle Logo" />
+        <span>WIGGLE // CONFIG</span>
+      </div>
+      <div class="status">
+        <div class="status-dot"></div>
+        <span>ON</span>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="content">
+      
+      <div class="hero">
+        <h1>SYSTEM<br>SETTINGS</h1>
+        <p>> AI PROVIDER CONFIGURATION</p>
+      </div>
+
+      <div class="wa-section">
+        <h2>Long-Term Memory</h2>
+        <p style="font-size:12px; color:rgba(255,255,255,0.5); margin-top:0;">What should Wiggle always know about you?</p>
+        <div class="wa-form-group">
+          <textarea id="user-memory" rows="3" placeholder="e.g. I am a software engineer in London. Always write code in TypeScript..."></textarea>
+        </div>
+      </div>
+
+      <div class="wa-section">
+        <h2>Local Knowledge Base (RAG)</h2>
+        <p style="font-size:12px; color:rgba(255,255,255,0.5); margin-top:0;">Save local documents to reference with @mentions.</p>
+        <div id="kb-list" style="margin-bottom:8px;"></div>
+        <div class="wa-form-group" style="display:flex; gap:8px;">
+          <input type="text" id="kb-title" placeholder="Doc Name (e.g. Report)" style="flex:1;" />
+          <button id="add-kb-btn" class="wa-btn" style="width:auto; padding:0 12px;">Add</button>
+        </div>
+        <div class="wa-form-group">
+          <textarea id="kb-content" rows="3" placeholder="Paste document content here..."></textarea>
+        </div>
+      </div>
+
+      <div class="input-group" style="margin-bottom: 12px;">
+        <label for="provider">ACTIVE PROVIDER</label>
+        <select id="provider" class="provider-select">
+          <option value="gemini">Google Gemini</option>
+          <option value="openai">OpenAI (ChatGPT)</option>
+          <option value="anthropic">Anthropic (Claude)</option>
+        </select>
+      </div>
+
+      <div class="input-group" style="margin-bottom: 12px;">
+        <label for="model-name">MODEL ID</label>
+        <div class="input-wrapper" style="padding-right: 12px;">
+          <input type="text" id="model-name" placeholder="e.g. gemini-2.5-flash" autocomplete="off" spellcheck="false" style="padding-right:0;" />
+        </div>
+      </div>
+
+      <div class="input-group" style="margin-bottom: 12px;">
+        <label for="shortcuts">CUSTOM SHORTCUTS (Comma separated)</label>
+        <div class="input-wrapper" style="padding-right: 12px;">
+          <input type="text" id="shortcuts" placeholder="Summarize, Explain, Translate" autocomplete="off" spellcheck="false" style="padding-right:0;" />
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label for="api-key" id="key-label">GEMINI API KEY</label>
+        <div class="input-wrapper">
+          <input type="password" id="api-key" placeholder="Enter key..." autocomplete="off" spellcheck="false" />
+          <button id="save" class="btn-save">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- Footer Actions -->
+    <footer class="footer">
+      <button class="footer-btn" id="eye">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        <span>REVEAL</span>
+      </button>
+      <a href="#" id="get-key-link" target="_blank" class="footer-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+        <span>GET KEY</span>
+      </a>
+    </footer>
+
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

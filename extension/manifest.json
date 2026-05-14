@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "Wiggle — AI Cursor",
+  "version": "1.0.0",
+  "description": "Wiggle your cursor to activate AI mode. Select text, ask Gemini, summarize, translate, and more — instantly.",
+  "permissions": ["activeTab", "storage", "contextMenus", "tabs", "scripting"],
+  "host_permissions": ["<all_urls>"],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content/wiggle-detector.js", "content/ai-cursor.js", "content/ai-panel.js", "content/ai-agent.js"],
+      "css": ["content/wiggle.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["cursors/*", "popup/*"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
